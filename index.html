@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NovaPen — Pennan som tänker</title>
+  <title>FluffRis — Världens fluffigaste ris</title>
 
   <!-- Orion session replay -->
   <script>!function(w){var h=w.__orion=w.__orion||{},o=w.orion=w.orion||{};h.q=h.q||[];['identify','stop'].forEach(function(m){var f=function(){h.q.push([m,[].slice.call(arguments)])};f.q=1;if(!o[m])o[m]=f;if(!h[m])h[m]=f})}(window)</script>
@@ -13,9 +13,9 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --brand: #2563eb;
-      --brand-dark: #1d4ed8;
-      --accent: #f59e0b;
+      --brand: #16a34a;
+      --brand-dark: #15803d;
+      --accent: #fbbf24;
       --text: #111827;
       --muted: #6b7280;
       --bg: #f9fafb;
@@ -23,14 +23,8 @@
       --radius: 12px;
     }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.6;
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
 
-    /* NAV */
     nav {
       background: var(--white);
       border-bottom: 1px solid #e5e7eb;
@@ -41,64 +35,62 @@
       height: 64px;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 100;
     }
-    .logo { font-size: 1.4rem; font-weight: 800; color: var(--brand); letter-spacing: -0.5px; }
+    .logo { font-size: 1.4rem; font-weight: 900; color: var(--brand); }
+    .logo span { color: var(--accent); }
     .nav-links { display: flex; gap: 2rem; list-style: none; }
     .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.95rem; transition: color .2s; }
     .nav-links a:hover { color: var(--brand); }
-    .nav-cta {
+    .cart-btn {
       background: var(--brand);
-      color: var(--white);
+      color: white;
       border: none;
       padding: 0.5rem 1.2rem;
       border-radius: 8px;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: background .2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
-    .nav-cta:hover { background: var(--brand-dark); }
+    .cart-btn:hover { background: var(--brand-dark); }
+    .cart-count {
+      background: var(--accent);
+      color: #111;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.1rem 0.5rem;
+    }
 
-    /* HERO */
     .hero {
-      max-width: 900px;
-      margin: 5rem auto 3rem;
-      padding: 0 2rem;
+      background: linear-gradient(135deg, #f0fdf4 0%, #fefce8 100%);
+      padding: 5rem 2rem;
       text-align: center;
     }
     .hero-badge {
       display: inline-block;
-      background: #eff6ff;
+      background: #dcfce7;
       color: var(--brand);
       font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 0.3rem 0.8rem;
+      padding: 0.3rem 0.9rem;
       border-radius: 999px;
       margin-bottom: 1.2rem;
     }
-    .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
-      font-weight: 900;
-      letter-spacing: -1px;
-      line-height: 1.1;
-      margin-bottom: 1rem;
-    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; letter-spacing: -1px; margin-bottom: 1rem; }
     .hero h1 span { color: var(--brand); }
-    .hero p {
-      font-size: 1.15rem;
-      color: var(--muted);
-      max-width: 560px;
-      margin: 0 auto 2rem;
-    }
-    .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 500px; margin: 0 auto 2rem; }
     .btn-primary {
       background: var(--brand);
-      color: var(--white);
+      color: white;
       border: none;
-      padding: 0.85rem 2rem;
+      padding: 0.9rem 2.2rem;
       border-radius: var(--radius);
       font-size: 1rem;
       font-weight: 700;
@@ -106,306 +98,570 @@
       transition: background .2s, transform .1s;
     }
     .btn-primary:hover { background: var(--brand-dark); transform: translateY(-1px); }
-    .btn-secondary {
+
+    .section { max-width: 1000px; margin: 4rem auto; padding: 0 2rem; }
+    .section-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.4rem; }
+    .section-sub { color: var(--muted); margin-bottom: 2rem; }
+
+    .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+    .product-card {
       background: var(--white);
-      color: var(--text);
-      border: 2px solid #e5e7eb;
-      padding: 0.85rem 2rem;
       border-radius: var(--radius);
-      font-size: 1rem;
+      border: 1px solid #e5e7eb;
+      overflow: hidden;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .product-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.1); transform: translateY(-2px); }
+    .product-img {
+      background: linear-gradient(135deg, #f0fdf4, #fefce8);
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    .product-body { padding: 1.2rem; }
+    .product-name { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .product-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .product-price { font-size: 1.2rem; font-weight: 800; color: var(--brand); }
+    .product-price span { font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+    .add-btn {
+      background: var(--brand);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color .2s;
+      transition: background .2s;
     }
-    .btn-secondary:hover { border-color: var(--brand); color: var(--brand); }
+    .add-btn:hover { background: var(--brand-dark); }
+    .add-btn.added { background: var(--accent); color: #111; }
 
-    /* FEATURES */
-    .section { max-width: 900px; margin: 4rem auto; padding: 0 2rem; }
-    .section-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem; }
-    .section-sub { color: var(--muted); margin-bottom: 2.5rem; }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.5rem;
-    }
-    .feature-card {
+    .filters { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .filter-btn {
       background: var(--white);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      border: 1px solid #e5e7eb;
-      transition: box-shadow .2s;
-    }
-    .feature-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
-    .feature-icon { font-size: 2rem; margin-bottom: 0.8rem; }
-    .feature-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
-    .feature-card p { font-size: 0.9rem; color: var(--muted); }
-
-    /* PRICING */
-    .pricing {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
-    }
-    .pricing-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 2rem;
-      border: 2px solid #e5e7eb;
-      text-align: center;
-      transition: box-shadow .2s, border-color .2s;
-    }
-    .pricing-card.popular {
-      border-color: var(--brand);
-      position: relative;
-    }
-    .popular-badge {
-      position: absolute;
-      top: -14px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--brand);
-      color: white;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.25rem 0.9rem;
-      border-radius: 999px;
-    }
-    .pricing-card h3 { font-size: 1rem; font-weight: 700; color: var(--muted); margin-bottom: 0.5rem; }
-    .price { font-size: 2.5rem; font-weight: 900; }
-    .price sup { font-size: 1.2rem; vertical-align: top; margin-top: 0.5rem; display: inline-block; }
-    .price-period { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
-    .pricing-features { list-style: none; text-align: left; margin-bottom: 1.5rem; }
-    .pricing-features li { font-size: 0.9rem; padding: 0.3rem 0; color: var(--muted); }
-    .pricing-features li::before { content: "✓ "; color: var(--brand); font-weight: 700; }
-    .btn-plan {
-      width: 100%;
-      padding: 0.75rem;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: 2px solid var(--brand);
-      background: transparent;
-      color: var(--brand);
-      transition: background .2s, color .2s;
-    }
-    .btn-plan:hover, .pricing-card.popular .btn-plan {
-      background: var(--brand);
-      color: white;
-    }
-
-    /* CONTACT FORM */
-    .form-section {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 2.5rem;
-      border: 1px solid #e5e7eb;
-      max-width: 560px;
-      margin: 0 auto;
-    }
-    .form-section h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.4rem; }
-    .form-section p { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
-    label { font-size: 0.85rem; font-weight: 600; color: var(--text); }
-    input, select, textarea {
-      padding: 0.65rem 0.9rem;
       border: 1.5px solid #e5e7eb;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      transition: border-color .2s;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .filter-btn:hover, .filter-btn.active { background: var(--brand); color: white; border-color: var(--brand); }
+
+    .cart-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 200;
+    }
+    .cart-overlay.open { display: block; }
+    .cart-panel {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: 380px;
+      max-width: 100vw;
       background: var(--white);
+      z-index: 201;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .3s;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--brand);
+    .cart-panel.open { transform: translateX(0); }
+    .cart-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    textarea { resize: vertical; min-height: 100px; }
-    .form-submit {
+    .cart-header h2 { font-size: 1.2rem; font-weight: 800; }
+    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 1.5rem; }
+    .cart-empty { text-align: center; color: var(--muted); margin-top: 3rem; font-size: 2rem; }
+    .cart-item {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .cart-item-icon { font-size: 2rem; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-weight: 600; font-size: 0.95rem; }
+    .cart-item-price { color: var(--brand); font-weight: 700; font-size: 0.9rem; }
+    .cart-item-qty { display: flex; align-items: center; gap: 0.5rem; }
+    .qty-btn {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #e5e7eb;
+      background: none;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s;
+    }
+    .qty-btn:hover { background: var(--brand); color: white; border-color: var(--brand); }
+    .cart-footer { padding: 1.5rem; border-top: 1px solid #e5e7eb; }
+    .cart-total { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 800; margin-bottom: 1rem; }
+    .checkout-btn {
       width: 100%;
       background: var(--brand);
       color: white;
       border: none;
-      padding: 0.85rem;
-      border-radius: 8px;
+      padding: 1rem;
+      border-radius: var(--radius);
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
       transition: background .2s;
-      margin-top: 0.5rem;
     }
-    .form-submit:hover { background: var(--brand-dark); }
-    .form-success {
-      display: none;
-      text-align: center;
-      padding: 1.5rem;
-      color: #059669;
-      font-weight: 600;
-      font-size: 1.1rem;
-    }
+    .checkout-btn:hover { background: var(--brand-dark); }
 
-    /* FOOTER */
-    footer {
-      text-align: center;
-      padding: 3rem 2rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-      border-top: 1px solid #e5e7eb;
-      margin-top: 4rem;
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
     }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      width: 500px;
+      max-width: 95vw;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 1.5rem; }
+    .steps { display: flex; gap: 0.5rem; margin-bottom: 2rem; }
+    .step {
+      flex: 1;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #e5e7eb;
+    }
+    .step.active { color: var(--brand); border-color: var(--brand); }
+    .step.done { color: var(--brand); border-color: var(--brand); }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+    label { font-size: 0.85rem; font-weight: 600; }
+    input, select { padding: 0.65rem 0.9rem; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 0.95rem; font-family: inherit; transition: border-color .2s; }
+    input:focus, select:focus { outline: none; border-color: var(--brand); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .modal-actions { display: flex; gap: 1rem; margin-top: 1.5rem; }
+    .btn-back {
+      flex: 1;
+      background: none;
+      border: 2px solid #e5e7eb;
+      padding: 0.8rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color .2s;
+    }
+    .btn-back:hover { border-color: var(--brand); color: var(--brand); }
+    .btn-next {
+      flex: 2;
+      background: var(--brand);
+      color: white;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-next:hover { background: var(--brand-dark); }
+    .order-summary { background: #f9fafb; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .order-row { display: flex; justify-content: space-between; font-size: 0.9rem; padding: 0.3rem 0; }
+    .order-row.total { font-weight: 800; border-top: 1px solid #e5e7eb; margin-top: 0.5rem; padding-top: 0.75rem; }
+    .success-screen { text-align: center; padding: 1rem 0; }
+    .success-icon { font-size: 4rem; margin-bottom: 1rem; }
+    .success-screen h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .success-screen p { color: var(--muted); margin-bottom: 1.5rem; }
+
+    .reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+    .review-card { background: var(--white); border-radius: var(--radius); padding: 1.5rem; border: 1px solid #e5e7eb; }
+    .review-stars { color: var(--accent); font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .review-text { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.75rem; font-style: italic; }
+    .review-author { font-size: 0.85rem; font-weight: 700; }
+
+    .newsletter {
+      background: linear-gradient(135deg, #f0fdf4, #fefce8);
+      border-radius: var(--radius);
+      padding: 3rem 2rem;
+      text-align: center;
+      max-width: 1000px;
+      margin: 4rem auto;
+    }
+    .newsletter h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .newsletter p { color: var(--muted); margin-bottom: 1.5rem; }
+    .newsletter-form { display: flex; gap: 0.75rem; max-width: 400px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+    .newsletter-form input { flex: 1; min-width: 200px; padding: 0.75rem 1rem; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 0.95rem; font-family: inherit; }
+    .newsletter-form input:focus { outline: none; border-color: var(--brand); }
+    .newsletter-form button { background: var(--brand); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 700; cursor: pointer; transition: background .2s; }
+    .newsletter-form button:hover { background: var(--brand-dark); }
+
+    footer { text-align: center; padding: 3rem 2rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid #e5e7eb; }
+
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #111;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: transform .3s;
+      z-index: 400;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
 
   <nav>
-    <div class="logo">NovaPen</div>
+    <div class="logo">Fluff<span>Ris</span></div>
     <ul class="nav-links">
-      <li><a href="#features">Funktioner</a></li>
-      <li><a href="#pricing">Priser</a></li>
-      <li><a href="#contact">Kontakt</a></li>
+      <li><a href="#products">Produkter</a></li>
+      <li><a href="#reviews">Recensioner</a></li>
+      <li><a href="#newsletter">Nyhetsbrev</a></li>
     </ul>
-    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Prova gratis</button>
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Varukorg <span class="cart-count" id="cartCount">0</span>
+    </button>
   </nav>
 
-  <!-- HERO -->
   <section class="hero">
-    <div class="hero-badge">Nyhet 2026</div>
-    <h1>Pennan som <span>tänker</span> med dig</h1>
-    <p>NovaPen kombinerar fysisk skrivglädje med AI-assistans. Skissa, anteckna och låt NovaPen omvandla dina idéer till digitalt innehåll — direkt.</p>
-    <div class="hero-buttons">
-      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Kom igång gratis</button>
-      <button class="btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Se funktioner</button>
-    </div>
+    <div class="hero-badge">100% ekologiskt</div>
+    <h1>Världens <span>fluffigaste</span> ris</h1>
+    <p>Handplockat på höga höjder. Ångat till perfektion. Levererat till din dörr på 2 dagar.</p>
+    <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Handla nu</button>
   </section>
 
-  <!-- FEATURES -->
-  <section class="section" id="features">
-    <div class="section-title">Allt du behöver</div>
-    <div class="section-sub">Designad för studenter, lärare och kreatörer.</div>
-    <div class="features">
-      <div class="feature-card">
-        <div class="feature-icon">🧠</div>
-        <h3>AI-tolkning</h3>
-        <p>NovaPen läser din handstil och omvandlar den till ren text, formler eller kod i realtid.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🎨</div>
-        <h3>Skissläge</h3>
-        <p>Rita gränssnitt, diagram och mindmaps. AI förfinar dina skisser till snygga vektorer.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🔗</div>
-        <h3>Synkronisering</h3>
-        <p>Allt sparas direkt i molnet och synkas med dina favoritappar — Notion, Figma, Google Drive.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🔋</div>
-        <h3>60 timmars batteri</h3>
-        <p>Jobba en hel arbetsvecka utan laddning. Laddas fullt på 30 minuter.</p>
-      </div>
+  <section class="section" id="products">
+    <div class="section-title">Våra produkter</div>
+    <div class="section-sub">Välj det ris som passar din fluffighet.</div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProducts('alla', this)">Alla</button>
+      <button class="filter-btn" onclick="filterProducts('vitt', this)">Vitt ris</button>
+      <button class="filter-btn" onclick="filterProducts('brunt', this)">Brunt ris</button>
+      <button class="filter-btn" onclick="filterProducts('special', this)">Specialris</button>
     </div>
+    <div class="products" id="productGrid"></div>
   </section>
 
-  <!-- PRICING -->
-  <section class="section" id="pricing">
-    <div class="section-title">Enkla priser</div>
-    <div class="section-sub">Ingen bindningstid. Avsluta när du vill.</div>
-    <div class="pricing">
-      <div class="pricing-card">
-        <h3>Starter</h3>
-        <div class="price"><sup>kr</sup>0</div>
-        <div class="price-period">för alltid</div>
-        <ul class="pricing-features">
-          <li>5 dokument/mån</li>
-          <li>Grundläggande AI</li>
-          <li>2 GB lagring</li>
-        </ul>
-        <button class="btn-plan">Välj Starter</button>
+  <section class="section" id="reviews">
+    <div class="section-title">Vad säger kunderna?</div>
+    <div class="section-sub">Över 4 200 nöjda riskunder.</div>
+    <div class="reviews">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Det fluffigaste riset jag ätit i hela mitt liv. Min familj vill inte ha något annat nu."</div>
+        <div class="review-author">— Britta K., Göteborg</div>
       </div>
-      <div class="pricing-card popular">
-        <div class="popular-badge">Populärast</div>
-        <h3>Pro</h3>
-        <div class="price"><sup>kr</sup>149</div>
-        <div class="price-period">per månad</div>
-        <ul class="pricing-features">
-          <li>Obegränsade dokument</li>
-          <li>Full AI-assistans</li>
-          <li>50 GB lagring</li>
-          <li>Prioriterad support</li>
-        </ul>
-        <button class="btn-plan">Välj Pro</button>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Beställde Jasminriset på fredag, hade det på lördagsmorgonen. Fantastisk service!"</div>
+        <div class="review-author">— Mohammed A., Stockholm</div>
       </div>
-      <div class="pricing-card">
-        <h3>Team</h3>
-        <div class="price"><sup>kr</sup>399</div>
-        <div class="price-period">per månad</div>
-        <ul class="pricing-features">
-          <li>Allt i Pro</li>
-          <li>Upp till 10 användare</li>
-          <li>500 GB lagring</li>
-          <li>Administratörspanel</li>
-        </ul>
-        <button class="btn-plan">Välj Team</button>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <div class="review-text">"Svartriset är helt magiskt. Perfekt till sushi och dessert. Rekommenderar varmt."</div>
+        <div class="review-author">— Linnea S., Malmö</div>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT FORM -->
-  <section class="section" id="contact">
-    <div class="form-section">
-      <h2>Prova NovaPen gratis</h2>
-      <p>Fyll i formuläret så skickar vi din provpenna inom 3 arbetsdagar.</p>
-      <form id="contactForm">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="fname">Förnamn</label>
-            <input type="text" id="fname" placeholder="Anna" required>
-          </div>
-          <div class="form-group">
-            <label for="lname">Efternamn</label>
-            <input type="text" id="lname" placeholder="Svensson" required>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="email">E-postadress</label>
-          <input type="email" id="email" placeholder="anna@exempel.se" required>
-        </div>
-        <div class="form-group">
-          <label for="role">Din roll</label>
-          <select id="role">
-            <option value="">Välj...</option>
-            <option>Student</option>
-            <option>Lärare</option>
-            <option>Designer</option>
-            <option>Utvecklare</option>
-            <option>Annat</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="message">Vad hoppas du använda NovaPen till?</label>
-          <textarea id="message" placeholder="Berätta kort..."></textarea>
-        </div>
-        <button type="submit" class="form-submit">Skicka ansökan</button>
-      </form>
-      <div class="form-success" id="formSuccess">
-        Tack! Vi hör av oss inom 3 arbetsdagar. 🎉
-      </div>
-    </div>
+  <section class="newsletter" id="newsletter">
+    <h2>Få fluffiga erbjudanden</h2>
+    <p>Prenumerera och få 10% rabatt på din första beställning.</p>
+    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+      <input type="email" placeholder="din@email.se" required>
+      <button type="submit">Prenumerera</button>
+    </form>
   </section>
 
   <footer>
-    &copy; 2026 NovaPen AB · Stockholm · <a href="#" style="color:inherit">Integritetspolicy</a>
+    &copy; 2026 FluffRis AB · Borås · <a href="#" style="color:inherit">Integritetspolicy</a> · <a href="#" style="color:inherit">Kontakt</a>
   </footer>
 
-  <script>
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      this.style.display = 'none';
-      document.getElementById('formSuccess').style.display = 'block';
-    });
-  </script>
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h2>🛒 Varukorg</h2>
+      <button class="close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">🍚<br><br>Varukorgen är tom</div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Totalt</span><span id="cartTotal">0 kr</span></div>
+      <button class="checkout-btn" onclick="openCheckout()">Gå till kassan →</button>
+    </div>
+  </div>
 
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal">
+      <div class="steps">
+        <div class="step active" id="step1label">1. Leverans</div>
+        <div class="step" id="step2label">2. Betalning</div>
+        <div class="step" id="step3label">3. Bekräftelse</div>
+      </div>
+
+      <div id="checkoutStep1">
+        <h2>Leveransuppgifter</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Förnamn</label>
+            <input type="text" placeholder="Anna">
+          </div>
+          <div class="form-group">
+            <label>Efternamn</label>
+            <input type="text" placeholder="Svensson">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Adress</label>
+          <input type="text" placeholder="Risvägen 1">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Postnummer</label>
+            <input type="text" placeholder="503 00">
+          </div>
+          <div class="form-group">
+            <label>Stad</label>
+            <input type="text" placeholder="Borås">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Leveranssätt</label>
+          <select>
+            <option>Standardleverans (2-3 dagar) — 39 kr</option>
+            <option>Expressleverans (nästa dag) — 89 kr</option>
+            <option>Hämta i butik — Gratis</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-back" onclick="closeCheckout()">Avbryt</button>
+          <button class="btn-next" onclick="goToStep(2)">Fortsätt till betalning →</button>
+        </div>
+      </div>
+
+      <div id="checkoutStep2" style="display:none">
+        <h2>Betalning</h2>
+        <div class="form-group">
+          <label>Betalsätt</label>
+          <select id="paymentMethod" onchange="togglePayment()">
+            <option value="card">Betalkort</option>
+            <option value="swish">Swish</option>
+            <option value="invoice">Faktura</option>
+          </select>
+        </div>
+        <div id="cardFields">
+          <div class="form-group">
+            <label>Kortnummer</label>
+            <input type="text" placeholder="1234 5678 9012 3456" maxlength="19">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Utgångsdatum</label>
+              <input type="text" placeholder="MM/ÅÅ">
+            </div>
+            <div class="form-group">
+              <label>CVC</label>
+              <input type="text" placeholder="123" maxlength="3">
+            </div>
+          </div>
+        </div>
+        <div id="swishFields" style="display:none">
+          <div class="form-group">
+            <label>Mobilnummer</label>
+            <input type="tel" placeholder="070-123 45 67">
+          </div>
+        </div>
+        <div class="order-summary">
+          <div class="order-row"><span>Produkter</span><span id="summaryProducts">0 kr</span></div>
+          <div class="order-row"><span>Frakt</span><span>39 kr</span></div>
+          <div class="order-row total"><span>Totalt</span><span id="summaryTotal">0 kr</span></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-back" onclick="goToStep(1)">← Tillbaka</button>
+          <button class="btn-next" onclick="goToStep(3)">Bekräfta köp →</button>
+        </div>
+      </div>
+
+      <div id="checkoutStep3" style="display:none">
+        <div class="success-screen">
+          <div class="success-icon">🎉</div>
+          <h3>Tack för din beställning!</h3>
+          <p>Ditt fluffiga ris är på väg. Du får en bekräftelse via e-post inom några minuter.</p>
+          <button class="btn-primary" onclick="closeCheckout(); resetCart()">Fortsätt handla</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Klassiskt Jasminris", desc: "Mjukt och aromatiskt. Perfekt till allt.", price: 49, icon: "🌾", category: "vitt" },
+      { id: 2, name: "Basmatiris Premium", desc: "Långa korn, nötig smak. Indisk klassiker.", price: 59, icon: "🍚", category: "vitt" },
+      { id: 3, name: "Sushiris", desc: "Klibbit och fluffigt. Perfekt för rullar.", price: 55, icon: "🍣", category: "vitt" },
+      { id: 4, name: "Brunt Råris", desc: "Nyttigt och mättande med extra fibrer.", price: 65, icon: "🌰", category: "brunt" },
+      { id: 5, name: "Svart Lyxris", desc: "Antioxidantrikt och vackert på tallriken.", price: 89, icon: "🫘", category: "special" },
+      { id: 6, name: "Vilt Skogsris", desc: "Handplockat i svenska skogar. Unik smak.", price: 95, icon: "🌿", category: "special" },
+    ];
+
+    let cart = [];
+
+    function renderProducts(category) {
+      const grid = document.getElementById('productGrid');
+      const filtered = category === 'alla' ? products : products.filter(p => p.category === category);
+      grid.innerHTML = filtered.map(p => `
+        <div class="product-card">
+          <div class="product-img">${p.icon}</div>
+          <div class="product-body">
+            <div class="product-name">${p.name}</div>
+            <div class="product-desc">${p.desc}</div>
+            <div class="product-footer">
+              <div class="product-price">${p.price} kr <span>/ kg</span></div>
+              <button class="add-btn" id="addbtn-${p.id}" onclick="addToCart(${p.id})">+ Lägg till</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterProducts(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(category);
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ ...product, qty: 1 });
+      updateCartCount();
+      showToast(`${product.icon} ${product.name} lagd i varukorgen`);
+      const btn = document.getElementById('addbtn-' + id);
+      if (btn) { btn.textContent = '✓ Tillagd'; btn.classList.add('added'); setTimeout(() => { btn.textContent = '+ Lägg till'; btn.classList.remove('added'); }, 1500); }
+    }
+
+    function updateCartCount() {
+      document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    function openCart() {
+      renderCart();
+      document.getElementById('cartOverlay').classList.add('open');
+      document.getElementById('cartPanel').classList.add('open');
+    }
+
+    function closeCart() {
+      document.getElementById('cartOverlay').classList.remove('open');
+      document.getElementById('cartPanel').classList.remove('open');
+    }
+
+    function renderCart() {
+      const el = document.getElementById('cartItems');
+      if (cart.length === 0) { el.innerHTML = '<div class="cart-empty">🍚<br><br>Varukorgen är tom</div>'; document.getElementById('cartTotal').textContent = '0 kr'; return; }
+      el.innerHTML = cart.map(i => `
+        <div class="cart-item">
+          <div class="cart-item-icon">${i.icon}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${i.name}</div>
+            <div class="cart-item-price">${i.price * i.qty} kr</div>
+          </div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeQty(${i.id}, -1)">−</button>
+            <span>${i.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('cartTotal').textContent = cart.reduce((s, i) => s + i.price * i.qty, 0) + ' kr';
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      updateCartCount();
+      renderCart();
+    }
+
+    function openCheckout() {
+      if (cart.length === 0) { showToast('Varukorgen är tom!'); return; }
+      closeCart();
+      goToStep(1);
+      document.getElementById('checkoutModal').classList.add('open');
+      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('summaryProducts').textContent = sub + ' kr';
+      document.getElementById('summaryTotal').textContent = (sub + 39) + ' kr';
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkoutModal').classList.remove('open');
+    }
+
+    function goToStep(n) {
+      [1,2,3].forEach(i => {
+        document.getElementById('checkoutStep' + i).style.display = i === n ? 'block' : 'none';
+        const lbl = document.getElementById('step' + i + 'label');
+        lbl.classList.remove('active', 'done');
+        if (i < n) lbl.classList.add('done');
+        if (i === n) lbl.classList.add('active');
+      });
+    }
+
+    function togglePayment() {
+      const v = document.getElementById('paymentMethod').value;
+      document.getElementById('cardFields').style.display = v === 'card' ? 'block' : 'none';
+      document.getElementById('swishFields').style.display = v === 'swish' ? 'block' : 'none';
+    }
+
+    function resetCart() {
+      cart = [];
+      updateCartCount();
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      showToast('🎉 Tack! Kolla din inbox för 10% rabattkod.');
+      e.target.reset();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    renderProducts('alla');
+  </script>
 </body>
 </html>
